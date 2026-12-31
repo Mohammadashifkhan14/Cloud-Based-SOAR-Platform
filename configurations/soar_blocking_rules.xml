@@ -1,0 +1,13 @@
+<group name="soar,ssh_monitoring,">
+
+  <rule id="100520" level="12">
+    <if_sid>5712</if_sid>
+    <srcip>192.0.2.10</srcip>
+    <description>SOAR: Repeated SSH authentication failures from authorized lab source</description>
+    <group>soar_block_candidate,</group>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+</group>
