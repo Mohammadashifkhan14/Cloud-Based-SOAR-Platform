@@ -1,0 +1,15 @@
+[Unit]
+Description=Automatic SOAR Integration Engine
+After=network-online.target wazuh-manager.service
+Wants=network-online.target wazuh-manager.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/soar/threat-intel
+ExecStart=/bin/bash -o pipefail -c '/usr/bin/python3 -u /usr/local/lib/soar/wazuh_reader.py | /usr/sbin/runuser -u ubuntu -- /opt/soar/threat-intel/venv/bin/python -u /opt/soar/threat-intel/soar_engine.py'
+Restart=always
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
