@@ -111,6 +111,11 @@ SHA-256 hash chaining is implemented to detect unauthorized modifications to aud
 - Audit integrity verification
 - PDF report export
 
+## 📦 Installation
+
+For setup, configuration and testing instructions, refer to the
+[Installation and Deployment Guide](docs/INSTALLATION.md).
+
 ## 🧪 Practical Testing Results
 
 | Test | Result |
