@@ -165,6 +165,19 @@ Dashboard screenshots are available in the screenshots directory, once uploaded.
 - Multi-cloud integration
 - Advanced incident correlation
 
+## Live Demonstration
+
+The following video demonstrates automated threat detection
+and incident response in an authorized AWS lab environment.
+
+- Repeated SSH authentication failure detection
+- Automatic source IP blocking using Wazuh Active Response
+- Firewall rule verification
+- Automatic IP unblocking after 60 seconds
+- Real incident tracking through the custom SOAR dashboard
+
+[Watch Live Demonstration](./soar-live-attack-demo.mp4)
+
 ## 👨‍💻 Developer
 
 **Mohammadashifkhan Pathan**
