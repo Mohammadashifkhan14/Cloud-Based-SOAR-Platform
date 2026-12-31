@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud SOAR Dashboard</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>🛡 CLOUD SOAR</h2>
+    <p>Security Operations Center</p>
+
+    <a href="#overview">Overview</a>
+    <a href="#intelligence">Threat Intelligence</a>
+    <a href="#risk">Risk Assessment</a>
+    <a href="#responses">Incident Response</a>
+    <a href="#real-incidents">Real Incidents</a>
+<a href="#audit">Audit Logs</a>
+</aside>
+
+<main>
+
+    <header>
+        <div>
+            <h1>SOAR Security Dashboard</h1>
+            <p>Centralized Security Monitoring</p>
+        </div>
+
+        <div>
+            <button onclick="loadDashboard()">
+                Refresh Dashboard
+            </button>
+
+            <button onclick="window.print()">
+                Export PDF
+            </button>
+        </div>
+    </header>
+
+    <p id="error" class="high"></p>
+
+    <section id="overview" class="cards">
+
+        <div class="card">
+            <p>Total Incidents</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Low Risk</p>
+            <h2 id="low" class="low">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Medium Risk</p>
+            <h2 id="medium" class="medium">0</h2>
+        </div>
+
+        <div class="card">
+            <p>High Risk</p>
+            <h2 id="high" class="high">0</h2>
+        </div>
+
+    </section>
+
+    <section class="charts">
+
+        <div class="panel">
+            <h2>Risk Distribution</h2>
+
+            <div id="risk-chart"></div>
+
+            <p>
+                <span class="low">● LOW</span>
+                <span class="medium">● MEDIUM</span>
+                <span class="high">● HIGH</span>
+            </p>
+        </div>
+
+        <div class="panel">
+            <h2>Audit Integrity</h2>
+
+            <h1 id="audit-status">Checking...</h1>
+
+            <p id="audit-details"></p>
+
+            <button onclick="verifyAudit()">
+                Verify SHA-256 Chain
+            </button>
+
+            <p>Response Mode: SIMULATION</p>
+        </div>
+
+    </section>
+
+    <section class="panel" id="intelligence">
+
+        <h2>Threat Intelligence Reports</h2>
+
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>IP Address</th>
+                    <th>Malicious</th>
+                    <th>Suspicious</th>
+                    <th>Abuse Score</th>
+                    <th>ISP</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="intel-table"></tbody>
+        </table>
+        </div>
+
+    </section>
+
+    <section class="panel" id="risk">
+
+        <h2>Risk Assessment</h2>
+
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>IP Address</th>
+                    <th>Risk Score</th>
+                    <th>Risk Level</th>
+                    <th>Recommended Action</th>
+                    <th>Data Type</th>
+                </tr>
+            </thead>
+
+            <tbody id="risk-table"></tbody>
+        </table>
+        </div>
+
+    </section>
+
+    <section class="panel" id="responses">
+
+        <h2>Incident Response Management</h2>
+
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>IP Address</th>
+                    <th>Risk Level</th>
+                    <th>Response Status</th>
+                    <th>Mode</th>
+                    <th>Data Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="response-table"></tbody>
+        </table>
+        </div>
+
+    </section>
+
+
+<section class="panel" id="real-incidents">
+
+    <h2>Real Incident Response</h2>
+
+    <p>Wazuh Active Response | Authorized Lab</p>
+
+    <div class="real-summary">
+
+        <div class="real-stat">
+            <h3 id="real-total">0</h3>
+            <span>Total Incident Records</span>
+        </div>
+
+        <div class="real-stat">
+            <h3 id="real-detected">0</h3>
+            <span>Detection Only</span>
+        </div>
+
+        <div class="real-stat">
+            <h3 id="real-blocked">0</h3>
+            <span>Block Reported</span>
+        </div>
+
+        <div class="real-stat">
+            <h3 id="real-unblocked">0</h3>
+            <span>Unblock Reported</span>
+        </div>
+
+    </div>
+
+    <p id="real-error"></p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Source IP</th>
+                    <th>Target IP</th>
+                    <th>Risk</th>
+                    <th>Status</th>
+                    <th>Detected At</th>
+                    <th>Blocked At</th>
+                    <th>Unblocked At</th>
+                </tr>
+            </thead>
+
+            <tbody id="real-incident-table"></tbody>
+
+        </table>
+    </div>
+
+</section>
+
+<section class="panel" id="audit">
+
+        <h2>Security Audit Logs</h2>
+
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Event</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                    <th>SHA-256 Hash</th>
+                </tr>
+            </thead>
+
+            <tbody id="audit-table"></tbody>
+        </table>
+        </div>
+
+    </section>
+
+    <footer>
+        Cloud-Based SOAR Platform |
+        Security Orchestration, Automation and Response
+    </footer>
+
+</main>
+
+<script src="/static/js/dashboard.js"></script>
+
+</body>
+</html>
