@@ -1,0 +1,14 @@
+<!-- SOAR Wazuh Agent Log Collection Configuration -->
+<!-- Add these blocks inside the existing ossec_config section -->
+
+<!-- Custom network event monitoring -->
+<localfile>
+    <log_format>json</log_format>
+    <location>/var/log/soar/network-events.json</location>
+</localfile>
+
+<!-- Active Response block and unblock monitoring -->
+<localfile>
+    <log_format>syslog</log_format>
+    <location>/var/ossec/logs/active-responses.log</location>
+</localfile>
