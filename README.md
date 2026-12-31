@@ -144,7 +144,13 @@ For setup, configuration and testing instructions, refer to the
 
 ## 🖥️ Dashboard Screenshots
 
-Dashboard screenshots are available in the screenshots directory, once uploaded.
+## Dashboard Screenshots
+
+![SOAR Dashboard Overview](screenshots/02-dashboard-overview.png)
+
+![Real Incident Response](screenshots/07-real-incident-response.png)
+
+[View All Screenshots](./screenshots)
 
 ## 🔐 Security Considerations
 
