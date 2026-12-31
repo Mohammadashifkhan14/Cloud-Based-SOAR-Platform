@@ -1,0 +1,12 @@
+<!-- SOAR Lab: Temporary Firewall Active Response -->
+<!-- Add inside the Wazuh Manager ossec_config section -->
+<!-- Configure only for an authorized lab endpoint -->
+
+<active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>defined-agent</location>
+    <agent_id>001</agent_id>
+    <rules_id>100520</rules_id>
+    <timeout>60</timeout>
+</active-response>
